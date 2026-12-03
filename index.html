@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motaz | 7BLADES</title>
+<meta name="description" content="I'm Motaz, a developer and the founder of 7BLADES. I build interfaces, web pages, apps and software.">
+<meta name="theme-color" content="#070707">
+<link rel="icon" href="assets/brand/favicon.png">
+<style>
+@font-face{font-family:"Readex Pro";font-weight:200 500;font-display:swap;src:url(assets/fonts/readex-pro-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{
+  --bg:#070707;--text:#edeae4;--muted:#8f8b85;--hi:#f5f2ec;
+  --red:#c8102e;--red-rgb:200 16 46;--tint:237 234 228;--line:rgb(var(--tint) / .09);
+  --mono:ui-monospace,"Cascadia Mono","SFMono-Regular",Consolas,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);--wrap:min(1180px,100% - 48px);
+  --sword:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M1 1l4.5 1.6L21 18.4 18.4 21 2.6 5.5z' fill='white'/%3E%3Cpath d='M15 25L25 15M21 21l5.5 5.5' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='28.3' cy='28.3' r='2.2' fill='white'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:300 16px/1.7 "Readex Pro",system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block}
+::selection{background:var(--red);color:var(--hi)}
+:focus-visible{outline:1px solid var(--red);outline-offset:4px}
+.wrap{width:var(--wrap);margin-inline:auto}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(50% 40% at 78% 18%,rgb(var(--red-rgb) / .16),transparent 70%),
+  linear-gradient(rgb(var(--tint) / .025) 1px,transparent 1px) 0 0/56px 56px,
+  linear-gradient(90deg,rgb(var(--tint) / .025) 1px,transparent 1px) 0 0/56px 56px}
+
+/* ---------- small parts ---------- */
+.mono{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border:1px solid rgb(var(--red-rgb) / .55);background:rgb(var(--red-rgb) / .1);color:var(--hi);font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase}
+.tag i{width:6px;height:6px;background:var(--red);box-shadow:0 0 10px var(--red);animation:blink 1.6s steps(2) infinite}
+@keyframes blink{50%{opacity:.2}}
+/* endless hero animations stop while the hero is off screen, so the GPU can rest */
+.hero.off .ghost,.hero.off .tag i{animation-play-state:paused}
+.link{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;font:500 .9rem/1 "Readex Pro",sans-serif;border:1px solid rgb(var(--tint) / .22);transition:border-color .3s,color .3s,background .3s}
+.link:hover{border-color:var(--red);color:var(--hi)}
+.link.red{background:var(--red);border-color:var(--red);color:var(--hi)}
+.link.red:hover{background:#de1a3a}
+/* blade-cut corner, the 7BLADES signature */
+.cut{position:relative;clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,0 100%)}
+.cut::before{content:"";position:absolute;top:0;left:calc(100% - 20px);width:29px;height:1px;background:var(--red);transform-origin:0 0;rotate:45deg}
+
+/* ---------- top bar ---------- */
+.top{position:fixed;top:18px;inset-inline:0;z-index:50}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:10px 10px 10px 16px;border:1px solid var(--line);background:rgba(9,9,9,.94)}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:.8rem;letter-spacing:.2em}
+.logo img{width:22px;height:auto}
+.top .link{padding:9px 16px;font-size:.8rem}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:130px 0 120px;overflow:hidden}
+.ghost{position:absolute;top:9%;left:50%;translate:-50% 0;font-size:min(23vw,330px);font-weight:500;letter-spacing:-.04em;line-height:1;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgb(var(--red-rgb) / .38);pointer-events:none;user-select:none;animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{translate:-47% 0}}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(30px,5vw,70px);align-items:center}
+.hello{margin:26px 0 0;font-size:clamp(1.4rem,2.6vw,2rem);font-weight:200;color:var(--muted)}
+h1{margin:4px 0 22px;font-size:clamp(3.4rem,9vw,7.2rem);line-height:1;font-weight:500;letter-spacing:-.04em}
+.stamp{display:inline-block;padding:.04em .16em .1em;background:var(--red);color:var(--hi);rotate:-2deg;box-shadow:0 24px 60px -24px rgb(var(--red-rgb) / .9)}
+.built .stamp{animation:stamp .45s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes stamp{from{opacity:0;transform:scale(1.7) rotate(-8deg)}}
+.role{max-width:46ch;margin:0;color:var(--muted);font-size:1.08rem}
+.role b{color:var(--hi);font-weight:400}
+.facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:clamp(22px,4vw,48px);margin:48px 0 0;padding-top:26px;border-top:1px solid var(--line)}
+.facts div{margin:0}
+.facts dt{font-size:clamp(1.8rem,3.2vw,2.5rem);font-weight:200;line-height:1;color:var(--hi)}
+.facts dt em{font-style:normal;color:var(--red)}
+.facts dd{margin:8px 0 0;font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);line-height:1.6}
+.portrait{position:relative;justify-self:center;width:min(100%,380px)}
+.square{position:relative;aspect-ratio:4/5;background:var(--red);display:grid;place-items:center;box-shadow:0 50px 120px -50px rgb(var(--red-rgb) / .8)}
+.square::after{content:"";position:absolute;inset:0;background:radial-gradient(80% 60% at 30% 20%,rgba(255,255,255,.14),transparent 60%);pointer-events:none}
+.square .ink{width:62%;aspect-ratio:724/836;background:#070707;-webkit-mask:url(assets/brand/mark-ink.webp) center/contain no-repeat;mask:url(assets/brand/mark-ink.webp) center/contain no-repeat}
+.square.built .ink{animation:paint .95s .15s cubic-bezier(.6,0,.2,1) both}
+@keyframes paint{from{clip-path:polygon(0 0,0 0,0 34%,0 34%)}45%{clip-path:polygon(0 0,100% 0,100% 34%,0 34%)}to{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}}
+.square .badge{position:absolute;bottom:14px;inset-inline:14px;z-index:1;padding:7px 10px;background:#070707;color:var(--hi);font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;display:flex;align-items:center;gap:8px}
+.square .badge i{width:6px;height:6px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red)}
+.float{position:absolute;z-index:2;padding:12px 14px;min-width:190px;border:1px solid var(--line);background:rgba(14,13,13,.96)}
+.float small{display:block;font-family:var(--mono);font-size:.6rem;letter-spacing:.16em;color:var(--red)}
+.float b{font-weight:400;font-size:.86rem;color:var(--hi)}
+.f1{top:8%;inset-inline-end:-22%}
+.f2{bottom:18%;inset-inline-start:-24%}
+
+/* ---------- sections ---------- */
+section{position:relative;padding:clamp(90px,12vw,150px) 0}
+.head{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:56px}
+.head .mono{display:flex;align-items:center;gap:12px}
+.head .mono::before{content:"";width:46px;height:7px;background:var(--red);-webkit-mask:url(assets/brand/stroke.svg) center/100% 100% no-repeat;mask:url(assets/brand/stroke.svg) center/100% 100% no-repeat}
+h2{margin:0;font-size:clamp(2.3rem,5.4vw,4.2rem);line-height:1.05;font-weight:500;letter-spacing:-.035em}
+h2 .dim{color:var(--muted);font-weight:200}
+.two{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(30px,5vw,70px)}
+.prose p{margin:0 0 20px;color:var(--muted);font-size:1.08rem;max-width:58ch}
+.prose p strong{color:var(--hi);font-weight:400}
+.quote{margin-top:30px;padding:18px 22px;border-inline-start:2px solid var(--red);background:rgb(var(--red-rgb) / .06);color:var(--hi);font-size:1.05rem}
+.stack{display:grid;gap:12px;align-content:start}
+.card{padding:22px 24px;border:1px solid var(--line);background:rgb(var(--tint) / .02)}
+.card .mono{color:var(--red)}
+.card h3{margin:6px 0 6px;font-size:1.08rem;font-weight:400;color:var(--hi)}
+.card p{margin:0;color:var(--muted);font-size:.93rem}
+
+/* selected work */
+.works{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.work{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);background:rgb(var(--tint) / .02);transition:border-color .3s,translate .4s var(--ease)}
+.work:hover{border-color:rgb(var(--red-rgb) / .55);translate:0 -4px}
+.work .screen{position:relative;aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line);background:#111}
+.work .screen img{width:100%;height:100%;object-fit:cover;object-position:top;transition:scale .6s var(--ease),filter .4s;filter:saturate(.85) brightness(.88)}
+.work:hover .screen img{scale:1.05;filter:none}
+.status{position:absolute;z-index:1;top:12px;inset-inline-start:12px;display:flex;align-items:center;gap:7px;padding:5px 9px;background:rgba(7,7,7,.82);font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;color:var(--hi)}
+.status i{width:7px;height:7px;border-radius:50%;background:#2fbf71;box-shadow:0 0 8px #2fbf71}
+.status.dev i{background:#e0a526;box-shadow:0 0 8px #e0a526}
+.work .body{flex:1;display:flex;flex-direction:column;gap:10px;padding:22px 24px 24px}
+.work .body .mono,.pv .mono{color:var(--red)}
+.work h3{margin:0;font-size:1.3rem;font-weight:400;color:var(--hi)}
+.work p{margin:0;color:var(--muted);font-size:.93rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.chips span{padding:3px 8px;border:1px solid var(--line);font-family:var(--mono);font-size:.6rem;letter-spacing:.08em;color:var(--muted)}
+.work .open{all:unset;margin-top:8px;align-self:flex-start;font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;color:var(--hi);border-bottom:1px solid var(--red);padding-bottom:3px}
+.work .open::after{content:"";position:absolute;inset:0;z-index:2}
+.work .open:focus-visible{outline:1px solid var(--red);outline-offset:6px}
+
+/* full project view */
+.pv{width:min(1040px,100% - 24px);max-height:calc(100svh - 40px);padding:0;border:1px solid var(--line);background:#0b0b0b;color:var(--text);overflow:auto;overscroll-behavior:contain}
+.pv::backdrop{background:rgba(0,0,0,.86)}
+.pv[open]{animation:pvIn .45s var(--ease)}
+@keyframes pvIn{from{opacity:0;translate:0 24px}}
+body:has(.pv[open]){overflow:hidden}
+.pv-top{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);background:rgba(11,11,11,.94)}
+.pv-top .status{position:static;padding:0;background:none}
+.pv-close{all:unset;width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--line);font-size:1.1rem;color:var(--hi);transition:border-color .3s,background .3s}
+.pv-close:hover{border-color:var(--red);background:rgb(var(--red-rgb) / .12)}
+.pv-close:focus-visible{outline:1px solid var(--red)}
+.pv-gallery{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px;scrollbar-width:thin}
+.pv-gallery figure{flex:0 0 auto;margin:0;scroll-snap-align:start}
+.pv-gallery img{height:auto;width:auto;max-height:min(52vh,430px);max-width:82vw;object-fit:contain;border:1px solid var(--line);background:#111}
+.pv-gallery figcaption{margin-top:8px;font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.pv-body{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(24px,4vw,56px);padding:10px clamp(18px,4vw,40px) 40px}
+.pv h3{margin:6px 0 14px;font-size:clamp(2rem,4.4vw,3rem);line-height:1.05;font-weight:500;letter-spacing:-.03em;color:var(--hi)}
+.pv .lede{margin:0 0 22px;color:var(--muted);font-size:1.05rem}
+.pv ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.pv li{position:relative;padding-inline-start:22px;color:var(--text);font-size:.95rem}
+.pv li::before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:11px;height:2px;background:var(--red)}
+.pv aside{display:grid;gap:18px;align-content:start}
+.pv aside .chips{margin:0;padding:0}
+.pv dl{margin:0;display:grid;gap:14px}
+.pv dt{font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.pv dd{margin:4px 0 0;color:var(--hi)}
+.pv .link{justify-self:start}
+
+/* the mark, explained */
+.mark-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mark-grid .card{display:flex;flex-direction:column;gap:18px;min-height:300px}
+.mark-grid .art{flex:1;display:grid;place-items:center;min-height:150px}
+.art .ink7{width:96px;aspect-ratio:724/836;background:var(--hi);-webkit-mask:url(assets/brand/mark-ink.webp) center/contain no-repeat;mask:url(assets/brand/mark-ink.webp) center/contain no-repeat}
+.art img{width:104px;height:auto}
+.swatches{display:flex;gap:10px}
+.swatches span{width:54px;height:96px;border:1px solid var(--line);display:flex;align-items:flex-end;padding:6px;font-family:var(--mono);font-size:.5rem;letter-spacing:.06em}
+
+.crafts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.craft{padding:30px 26px;border:1px solid var(--line);background:linear-gradient(180deg,rgb(var(--tint) / .03),rgb(var(--tint) / .008))}
+.craft h3{margin:14px 0 8px;font-size:1.35rem;font-weight:400;color:var(--hi)}
+.craft p{margin:0;color:var(--muted)}
+.craft .mono{color:var(--red)}
+
+.matrix{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.cell{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 18px;border:1px solid var(--line);background:rgb(var(--tint) / .015);transition:border-color .3s,background .3s}
+.cell:hover{border-color:rgb(var(--red-rgb) / .55);background:rgb(var(--red-rgb) / .06)}
+.cell span{font-size:.95rem;color:var(--hi)}
+.cell small{font-family:var(--mono);font-size:.58rem;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+
+.hello-sec{text-align:center}
+.hello-sec .head{align-items:center}
+.hello-sec h2{font-size:clamp(2.8rem,8vw,6.4rem)}
+.hello-sec .lead{max-width:50ch;margin:24px auto 40px;color:var(--muted)}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.mail{font-family:var(--mono);letter-spacing:.06em}
+footer{padding:40px 0 120px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer .logo img{width:18px}
+
+/* ---------- floating dock ---------- */
+.dock{position:fixed;bottom:20px;left:50%;translate:-50% 0;z-index:50;display:flex;gap:2px;padding:6px;border:1px solid var(--line);background:rgba(10,10,10,.95)}
+.dock a{padding:9px 14px;font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);transition:color .3s,background .3s}
+.dock a:hover{color:var(--hi)}
+.dock a.on{background:var(--red);color:var(--hi)}
+
+/* ---------- the build: seven blades cut each block into place ---------- */
+/* unbuilt block = a wireframe cover with a size label, like a design tool */
+.wf{position:absolute;inset:-6px;z-index:6;pointer-events:none;border:1px dashed rgb(var(--red-rgb) / .6);
+  background:repeating-linear-gradient(135deg,rgb(var(--tint) / .035) 0 1px,transparent 1px 9px),rgba(9,9,9,.97)}
+.wf::after{content:attr(data-label);position:absolute;top:-1px;left:-1px;translate:0 -100%;padding:2px 6px;background:var(--red);color:var(--hi);font:500 9px/1.3 var(--mono);letter-spacing:.08em;white-space:nowrap}
+.wf b{position:absolute;width:5px;height:5px;background:var(--bg);border:1px solid var(--red)}
+.wf b:nth-child(1){top:-3px;left:-3px}.wf b:nth-child(2){top:-3px;right:-3px}.wf b:nth-child(3){bottom:-3px;left:-3px}.wf b:nth-child(4){bottom:-3px;right:-3px}
+/* the cut: a crimson slash, then the cover is wiped away diagonally */
+.wf::before{content:"";position:absolute;left:-6%;top:50%;width:112%;height:2px;background:var(--red);box-shadow:0 0 14px var(--red);rotate:-9deg;transform:scaleX(0);transform-origin:left}
+.built>.wf{transform-origin:right;overflow:hidden;animation:wipe .5s .12s cubic-bezier(.7,0,.2,1) forwards}
+.built>.wf::before{animation:slash .16s ease-out forwards}
+.built>.wf::after,.built>.wf b{opacity:0;transition:opacity .15s}
+@keyframes slash{to{transform:none}}
+/* transform + opacity only: the GPU slides the cover away without repainting the block */
+@keyframes wipe{to{transform:scaleX(0);opacity:0}}
+
+/* the seven blades, each with its numeral tag */
+.blade{position:fixed;top:0;left:0;z-index:150;pointer-events:none;will-change:transform;transition:transform .55s cubic-bezier(.6,0,.2,1),opacity .6s;filter:drop-shadow(0 2px 3px rgb(0 0 0 / .8))}
+.blade i{display:block;width:24px;height:24px;background:var(--hi);-webkit-mask:var(--sword) center/contain no-repeat;mask:var(--sword) center/contain no-repeat;transform-origin:3% 3%}
+.blade span{position:absolute;left:20px;top:20px;padding:2px 5px;background:var(--red);color:var(--hi);font:500 10px/1.2 var(--mono),sans-serif;white-space:nowrap}
+.blade.swing i{animation:swing .4s cubic-bezier(.3,0,.2,1)}
+@keyframes swing{35%{rotate:-38deg}70%{rotate:12deg}}
+.blade.rest{opacity:.55}
+
+/* ---------- your own sword cursor (desktop) ---------- */
+.cursor-dot{position:fixed;top:0;left:0;z-index:200;pointer-events:none;width:26px;height:26px;display:none;filter:drop-shadow(0 1px 2px rgb(0 0 0 / .7))}
+.cursor-dot::before{content:"";position:absolute;inset:0;background:var(--hi);transform-origin:3% 3%;transition:transform .35s var(--ease),background .3s;-webkit-mask:var(--sword) center/contain no-repeat;mask:var(--sword) center/contain no-repeat}
+.cursor-dot.hover::before{transform:rotate(-20deg) scale(1.15);background:var(--red)}
+@media (hover:hover) and (pointer:fine){.cursor-dot{display:block} *,*::before,*::after{cursor:none!important}}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  .hero-grid,.two{grid-template-columns:1fr}
+  .portrait{width:min(100%,320px);margin-top:20px}
+  .f1{inset-inline-end:-6%}.f2{inset-inline-start:-6%}
+  .mark-grid,.works{grid-template-columns:1fr}
+  .pv-body{grid-template-columns:1fr}
+  .pv{max-height:calc(100svh - 16px);width:calc(100% - 16px)}
+  .crafts{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .facts{grid-template-columns:repeat(3,1fr);gap:14px}
+  .float{min-width:0;max-width:62%}
+  .dock a{padding:9px 8px;font-size:.58rem;letter-spacing:.06em}
+  .blade span{font-size:0;padding:1px 4px}
+  .blade span::after{content:attr(data-short);font-size:9px}
+  .crafts{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<!-- Contact details: change data-wa (international format, no +) and data-email -->
+<body data-wa="972566855150" data-email="motazinshace@gmail.com">
+<div class="cursor-dot" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="wrap" data-build="nav">
+    <a href="#top" class="logo"><img src="assets/brand/seal.webp" alt="" width="158" height="160">MOTAZ / 7BLADES</a>
+    <a href="#hello" class="link red">Say hello</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <div class="ghost" aria-hidden="true">7BLADES</div>
+    <div class="wrap hero-grid">
+      <div>
+        <span class="tag" data-build="tag"><i></i>Developer · Founder of 7BLADES</span>
+        <p class="hello" data-build="text">Hello, I'm</p>
+        <h1 data-build="h1"><span class="stamp">MOTAZ</span>.</h1>
+        <p class="role" data-build="p">I'm a developer. I build <b>interfaces</b>, <b>web pages</b>, <b>apps</b> and <b>software</b>, from the first sketch to the version people use every day.</p>
+        <dl class="facts" data-build="facts">
+          <div><dt>7</dt><dd>Blades<br>in the name</dd></div>
+          <div><dt>1</dt><dd>Stroke,<br>no wasted motion</dd></div>
+          <div><dt>4</dt><dd>Crafts,<br>one standard</dd></div>
+        </dl>
+      </div>
+      <div class="portrait">
+        <div class="square cut" data-build="mark"><span class="ink"></span><span class="badge"><i></i>ONE STROKE · ONE CUT</span></div>
+        <div class="float f1" data-build="card"><small>NOW</small><b>Building products for the web</b></div>
+        <div class="float f2" data-build="card"><small>BELIEF</small><b>Good code is felt, not seen</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="story">
+    <div class="wrap">
+      <div class="head" data-build="header"><span class="mono">SEC_STORY [01/06]</span><span class="tag">Who I am</span><h2>Quiet work. <span class="dim">Loud results.</span></h2></div>
+      <div class="two">
+        <div class="prose" data-build="prose">
+          <p>I'm Motaz. I write code that turns ideas into things people can open, tap and rely on: a landing page, a dashboard, a full platform or an app.</p>
+          <p>I work across the whole stack, from the pixels on the screen to the logic and data behind them. <strong>7BLADES</strong> is the name I put on that work, built on one idea: do the essential thing, do it cleanly, leave nothing in the way. One stroke, one cut.</p>
+          <div class="quote">The best interface is the one nobody has to think about.</div>
+        </div>
+        <div class="stack">
+          <div class="card cut" data-build="card"><span class="mono">01</span><h3>Simple first</h3><p>The smallest clear solution beats the clever one.</p></div>
+          <div class="card cut" data-build="card"><span class="mono">02</span><h3>Nothing I can't undo</h3><p>Every change starts with a way back.</p></div>
+          <div class="card cut" data-build="card"><span class="mono">03</span><h3>Say it plainly</h3><p>Clear words, clear promises, kept.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="head" data-build="header"><span class="mono">SEC_WORK [02/06]</span><span class="tag">Selected work</span><h2>Things I've built.</h2></div>
+      <div class="works">
+        <article class="work cut" data-build="card">
+          <div class="screen"><span class="status"><i></i>LIVE</span><img src="work/bayariq-home.webp" alt="Bayariq home page" width="1280" height="800" loading="lazy"></div>
+          <div class="body"><span class="mono">SaaS platform</span><h3>Bayariq</h3><p>Runs an education centre from one place: students, attendance, fees, grades and parents. Live, with real centres on it.</p>
+            <div class="chips"><span>Laravel</span><span>PHP</span><span>MySQL</span></div>
+            <button class="open" data-open="pv-bayariq">VIEW PROJECT →</button></div>
+        </article>
+        <article class="work cut" data-build="card">
+          <div class="screen"><span class="status dev"><i></i>IN DEVELOPMENT</span><img src="work/doghrey-home.webp" alt="Doghrey home page" width="1280" height="800" loading="lazy"></div>
+          <div class="body"><span class="mono">Café platform</span><h3>Doghrey</h3><p>Guests scan the table and order from their phone, no app, no account. The floor and kitchen see it instantly.</p>
+            <div class="chips"><span>Laravel</span><span>Filament</span><span>PHP</span></div>
+            <button class="open" data-open="pv-doghrey">VIEW PROJECT →</button></div>
+        </article>
+        <article class="work cut" data-build="card">
+          <div class="screen"><span class="status"><i></i>PLAYABLE</span><img src="work/game-boss.webp" alt="Chop Chop Chaos boss fight" width="1280" height="720" loading="lazy"></div>
+          <div class="body"><span class="mono">Game</span><h3>Chop Chop Chaos</h3><p>A pixel-art roguelike shooter: one chef against kitchens full of angry vegetables, with online co-op.</p>
+            <div class="chips"><span>Godot</span><span>GDScript</span><span>JavaScript</span></div>
+            <button class="open" data-open="pv-chop">VIEW PROJECT →</button></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="mark">
+    <div class="wrap">
+      <div class="head" data-build="header"><span class="mono">SEC_MARK [03/06]</span><span class="tag">The mark</span><h2>Why seven blades.</h2></div>
+      <div class="mark-grid">
+        <div class="card cut" data-build="card"><div class="art"><span class="ink7"></span></div><div><span class="mono">The brush 7</span><h3>One stroke</h3><p>Painted in a single motion, the way sumi ink allows no second try. Commit, then move.</p></div></div>
+        <div class="card cut" data-build="card"><div class="art"><img src="assets/brand/seal.webp" alt="The red 7BLADES seal with a sword" width="158" height="160"></div><div><span class="mono">The seal</span><h3>One cut</h3><p>A red seal with a sword through it: a signature that says the work is finished and owned.</p></div></div>
+        <div class="card cut" data-build="card"><div class="art swatches"><span style="background:#070707">INK</span><span style="background:#edeae4;color:#070707">WASHI</span><span style="background:#c8102e">SEAL</span></div><div><span class="mono">The colours</span><h3>Ink, paper, seal</h3><p>Black for focus, ivory for clarity, crimson only where it matters.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="craft">
+    <div class="wrap">
+      <div class="head" data-build="header"><span class="mono">SEC_CRAFT [04/06]</span><span class="tag">What I do</span><h2>What I build.</h2></div>
+      <div class="crafts">
+        <div class="craft cut" data-build="card"><span class="mono">01</span><h3>Interfaces</h3><p>Front-ends that are clear, responsive and pleasant to use, on any screen.</p></div>
+        <div class="craft cut" data-build="card"><span class="mono">02</span><h3>Web pages</h3><p>Sites and landing pages with an identity of their own, fast from the first tap.</p></div>
+        <div class="craft cut" data-build="card"><span class="mono">03</span><h3>Apps</h3><p>Web apps and dashboards that people come back to and use every day.</p></div>
+        <div class="craft cut" data-build="card"><span class="mono">04</span><h3>Software</h3><p>Platforms and back-ends: the logic, data and accounts that keep it all running.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tools">
+    <div class="wrap">
+      <div class="head" data-build="header"><span class="mono">SEC_TOOLS [05/06]</span><span class="tag">Toolkit</span><h2>Tools I reach for.</h2></div>
+      <div class="matrix" data-build="grid">
+        <div class="cell"><span>HTML · CSS · JS</span><small>Front-end</small></div>
+        <div class="cell"><span>Responsive UI</span><small>Interfaces</small></div>
+        <div class="cell"><span>PHP</span><small>Back-end</small></div>
+        <div class="cell"><span>Laravel</span><small>Platforms</small></div>
+        <div class="cell"><span>MySQL</span><small>Data</small></div>
+        <div class="cell"><span>WordPress</span><small>CMS</small></div>
+        <div class="cell"><span>WooCommerce</span><small>Stores</small></div>
+        <div class="cell"><span>Cloudflare</span><small>Delivery</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="hello" class="hello-sec">
+    <div class="wrap">
+      <div class="head" data-build="header"><span class="mono">SEC_HELLO [06/06]</span><span class="tag">Say hello</span></div>
+      <h2 data-build="h2">Let's talk.</h2>
+      <p class="lead" data-build="p">About an idea you want built, a question, or just to say hi. I read every message.</p>
+      <div class="row" data-build="links">
+        <a class="link red" data-wa-link href="#">WhatsApp</a>
+        <a class="link mail" data-mail-link href="#">motazinshace@gmail.com</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog class="pv" id="pv-bayariq" aria-labelledby="pv-bayariq-t">
+  <div class="pv-top"><span class="status"><i></i>LIVE</span><button class="pv-close" data-close aria-label="Close">✕</button></div>
+  <div class="pv-gallery"><figure><img src="work/bayariq-home.webp" alt="Home page" width="1280" height="800" loading="lazy"><figcaption>Home page</figcaption></figure><figure><img src="work/bayariq-features.webp" alt="A screen for every role" width="1280" height="800" loading="lazy"><figcaption>A screen for every role</figcaption></figure><figure><img src="work/bayariq-mobile.webp" alt="On the phone" width="390" height="844" loading="lazy"><figcaption>On the phone</figcaption></figure><figure><img src="work/bayariq-register.webp" alt="Sign-up: a centre is ready in minutes" width="1280" height="800" loading="lazy"><figcaption>Sign-up: a centre is ready in minutes</figcaption></figure></div>
+  <div class="pv-body">
+    <div><span class="mono">SaaS platform</span><h3 id="pv-bayariq-t">Bayariq</h3><p class="lede">Bayariq runs an education centre from one place. A centre signs up in minutes, gets its own website on its own address, and every person in it gets a dashboard made for their role.</p>
+      <ul><li>Multi-tenant: every centre’s data is fully isolated, on its own subdomain or custom domain.</li><li>Roles from owner and manager down to teacher and student, each seeing only what is theirs.</li><li>Groups, schedules and attendance taken with a tap.</li><li>Fees, payments, discounts, teacher payouts and expenses.</li><li>Exams, grades, and posts to chosen audiences; parents follow their child from their phone.</li><li>An Android app, and 98/100 mobile speed on the live site.</li></ul></div>
+    <aside><dl><div><dt>Role</dt><dd>Built end to end: product, design, front-end and back-end</dd></div><div><dt>Status</dt><dd>Live, with real centres using it every day</dd></div></dl>
+      <div class="chips"><span>Laravel</span><span>PHP</span><span>MySQL</span><span>Caddy</span></div><a class="link red" href="https://bayariqedu.com/" target="_blank" rel="noopener">Visit bayariqedu.com ↗</a></aside>
+  </div>
+</dialog>
+<dialog class="pv" id="pv-doghrey" aria-labelledby="pv-doghrey-t">
+  <div class="pv-top"><span class="status dev"><i></i>IN DEVELOPMENT</span><button class="pv-close" data-close aria-label="Close">✕</button></div>
+  <div class="pv-gallery"><figure><img src="work/doghrey-home.webp" alt="Home page" width="1280" height="800" loading="lazy"><figcaption>Home page</figcaption></figure><figure><img src="work/doghrey-menu.webp" alt="The guest’s menu at the table" width="390" height="844" loading="lazy"><figcaption>The guest’s menu at the table</figcaption></figure><figure><img src="work/doghrey-floor.webp" alt="Live floor screen" width="1280" height="800" loading="lazy"><figcaption>Live floor screen</figcaption></figure><figure><img src="work/doghrey-kitchen.webp" alt="Kitchen and bar screen" width="1280" height="800" loading="lazy"><figcaption>Kitchen and bar screen</figcaption></figure></div>
+  <div class="pv-body">
+    <div><span class="mono">Café platform</span><h3 id="pv-doghrey-t">Doghrey</h3><p class="lede">Doghrey takes ordering off a café’s hands. A QR code on every table opens the menu, guests order from their own phone with no app and no account, the order lands on the floor and kitchen screens straight away, and the bill adds itself up.</p>
+      <ul><li>Guest menu in Arabic and English, with service calls, the bill, and a loyalty stamp card.</li><li>A live floor screen showing every table’s state at a glance.</li><li>Kitchen and bar screen: start and ready, order by order.</li><li>Bills, printed receipts, and sales reports with CSV export.</li><li>Order protection against orders from outside the café.</li><li>Staff roles, subscription plans, and complete isolation between cafés.</li></ul></div>
+    <aside><dl><div><dt>Role</dt><dd>Built end to end: product, design, front-end and back-end</dd></div><div><dt>Status</dt><dd>In development; screenshots from the demo café</dd></div></dl>
+      <div class="chips"><span>Laravel</span><span>Filament</span><span>PHP</span><span>MySQL</span></div></aside>
+  </div>
+</dialog>
+<dialog class="pv" id="pv-chop" aria-labelledby="pv-chop-t">
+  <div class="pv-top"><span class="status"><i></i>PLAYABLE</span><button class="pv-close" data-close aria-label="Close">✕</button></div>
+  <div class="pv-gallery"><figure><img src="work/game-boss.webp" alt="Boss fight: Le Grand Fromage" width="1280" height="720" loading="lazy"><figcaption>Boss fight: Le Grand Fromage</figcaption></figure><figure><img src="work/game-lobby.webp" alt="The Back Kitchen, the hub between runs" width="960" height="540" loading="lazy"><figcaption>The Back Kitchen, the hub between runs</figcaption></figure><figure><img src="work/game-run.webp" alt="A new run begins" width="960" height="540" loading="lazy"><figcaption>A new run begins</figcaption></figure><figure><img src="work/game-melee.webp" alt="Kitchen weapons, up to the mythic Kitchen Katana" width="1280" height="1007" loading="lazy"><figcaption>Kitchen weapons, up to the mythic Kitchen Katana</figcaption></figure></div>
+  <div class="pv-body">
+    <div><span class="mono">Game</span><h3 id="pv-chop-t">Chop Chop Chaos</h3><p class="lede">A pixel-art roguelike shooter. One chef fights his way through kitchens full of angry vegetables, floor by floor, down to the boss. Built in Godot, with online co-op and an Android build.</p>
+      <ul><li>Floors of rooms, a minimap, and boss fights like Le Grand Fromage.</li><li>An arsenal of kitchen weapons with rarities, from the Ketchup Blaster to the Kitchen Katana.</li><li>The Back Kitchen hub: upgrades, workbench, wardrobe, codex and pets.</li><li>Online co-op: one player hosts, a friend joins.</li><li>Original pixel art and animation, drawn for the game.</li></ul></div>
+    <aside><dl><div><dt>Role</dt><dd>Design, art direction and code</dd></div><div><dt>Platforms</dt><dd>Android, and a browser version</dd></div></dl>
+      <div class="chips"><span>Godot</span><span>GDScript</span><span>JavaScript</span></div><a class="link red" href="https://motaz-inshasi.github.io/chop-chop-chaos/" target="_blank" rel="noopener">Play in the browser ↗</a></aside>
+  </div>
+</dialog>
+
+<footer>
+  <div class="wrap mono">
+    <a href="#top" class="logo"><img src="assets/brand/seal.webp" alt="" width="158" height="160">7BLADES</a>
+    <span>© <span data-year></span> Motaz · One stroke. One cut.</span>
+  </div>
+</footer>
+
+<nav class="dock" aria-label="Sections">
+  <a href="#story">Story</a><a href="#work">Work</a><a href="#mark">Mark</a><a href="#craft">Craft</a><a href="#hello">Hello</a>
+</nav>
+
+<script>
+const body = document.body;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+// contact links from <body data-wa data-email>
+const wa = document.querySelector("[data-wa-link]");
+wa.href = `https://wa.me/${body.dataset.wa}?text=${encodeURIComponent("Hi Motaz,")}`; wa.target = "_blank"; wa.rel = "noopener";
+const mail = document.querySelector("[data-mail-link]");
+mail.href = `mailto:${body.dataset.email}`; mail.textContent = body.dataset.email;
+document.querySelector("[data-year]").textContent = new Date().getFullYear();
+
+// project views: open from the card, close on ✕, Esc (native) or a click outside
+document.querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", () => document.getElementById(b.dataset.open).showModal()));
+document.querySelectorAll(".pv").forEach(d => {
+  d.querySelector("[data-close]").addEventListener("click", () => d.close());
+  d.addEventListener("click", e => { if (e.target === d) d.close(); });
+});
+
+// pause the hero's endless animations while it is off screen
+const hero = document.querySelector(".hero");
+new IntersectionObserver(([e]) => hero.classList.toggle("off", !e.isIntersecting)).observe(hero);
+
+// dock: highlight the section in view
+const links = [...document.querySelectorAll(".dock a")];
+const spy = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.hash === "#" + e.target.id));
+}), { rootMargin: "-45% 0px -50% 0px" });
+document.querySelectorAll("main section[id]").forEach(s => spy.observe(s));
+
+/* ---------- the build: seven blades fly in and cut every block into place ---------- */
+const blocks = [...document.querySelectorAll("[data-build]")];
+if (reduce) {
+  blocks.forEach(b => b.classList.add("built"));
+} else {
+  // 1. every block starts as a wireframe with a design-tool label
+  blocks.forEach(b => {
+    if (getComputedStyle(b).position === "static") b.style.position = "relative";
+    const wf = document.createElement("i");
+    wf.className = "wf"; wf.innerHTML = "<b></b><b></b><b></b><b></b>";
+    b.append(wf);
+  });
+  const label = b => {
+    const r = b.getBoundingClientRect();
+    b.querySelector(":scope>.wf").dataset.label = `${b.dataset.build} · ${Math.round(r.width)}×${Math.round(r.height)}`;
+  };
+
+  // 2. seven numbered blades start off-screen
+  const blades = Array.from({ length: 7 }, (_, i) => {
+    const el = document.createElement("div");
+    el.className = "blade"; el.setAttribute("aria-hidden", "true");
+    el.innerHTML = `<i></i><span data-short="0${i + 1}">BLADE 0${i + 1}</span>`;
+    body.append(el);
+    const s = { el, i, busy: false };
+    const side = i % 4;
+    move(s, side === 0 ? -60 : side === 1 ? innerWidth + 40 : Math.random() * innerWidth,
+            side === 2 ? -60 : side === 3 ? innerHeight + 40 : Math.random() * innerHeight, true);
+    return s;
+  });
+  function move(s, x, y, instant) {
+    if (instant) s.el.style.transition = "none";
+    s.el.style.transform = `translate(${x}px,${y}px)`;
+    if (instant) { s.el.offsetWidth; s.el.style.transition = ""; }
+  }
+
+  // 3. a block joins the queue when it scrolls into view; free blades take the next one
+  const queue = [];
+  const seen = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    seen.unobserve(e.target); label(e.target); queue.push(e.target); dispatch();
+  }), { threshold: 0.15 });
+  function dispatch() {
+    for (const s of blades) if (!s.busy && queue.length) cutBlock(s, queue.shift());
+  }
+  async function cutBlock(s, b) {
+    s.busy = true; s.el.classList.remove("rest");
+    const r = b.getBoundingClientRect();
+    move(s, r.left + Math.min(r.width * .2, 80) + Math.random() * 20, r.top + Math.min(r.height * .4, 40));
+    await wait(560);
+    s.el.classList.add("swing");
+    b.classList.add("built");
+    setTimeout(() => b.querySelector(":scope>.wf")?.remove(), 700); // timer, not animationend: hidden tabs skip animation events
+    await wait(400);
+    s.el.classList.remove("swing");
+    s.busy = false;
+    if (queue.length) return dispatch();
+    if (blocks.every(b => b.classList.contains("built"))) return done();
+    home(s);
+  }
+  // idle blades gather in a camp (bottom-right) and wait for the next unbuilt block
+  function home(s) {
+    s.el.classList.add("rest");
+    move(s, innerWidth - 120 + (s.i % 4) * 16, innerHeight - 190 + Math.floor(s.i / 4) * 22 + (s.i % 2) * 6);
+  }
+  addEventListener("resize", () => blades.forEach(s => s.busy || home(s)));
+  // everything built: the blades leave for good
+  let gone = false;
+  function done() {
+    if (gone) return; gone = true;
+    blades.forEach(s => { s.el.style.opacity = 0; setTimeout(() => s.el.remove(), 700); });
+  }
+
+  // start after first paint so the wireframe is seen before the cut
+  requestAnimationFrame(() => setTimeout(() => { blocks.forEach(b => seen.observe(b)); setTimeout(() => blades.forEach(s => s.busy || home(s)), 60); }, 350));
+}
+
+/* ---------- your own sword cursor ---------- */
+if (fine && !reduce) {
+  const dot = document.querySelector(".cursor-dot");
+  addEventListener("pointermove", e => dot.style.transform = `translate(${e.clientX}px,${e.clientY}px)`);
+  document.querySelectorAll("a,button").forEach(el => {
+    el.addEventListener("pointerenter", () => dot.classList.add("hover"));
+    el.addEventListener("pointerleave", () => dot.classList.remove("hover"));
+  });
+}
+</script>
+</body>
+</html>
